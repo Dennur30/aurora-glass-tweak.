@@ -1,0 +1,9 @@
+Package: com.custom.auroraglass
+Name: Aurora Liquid Glass UI
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Modul kustom UI Aurora Liquid Glass berwarna (Dock, Control Center, & Notifikasi) yang ringan untuk iPhone 6s (iOS 15+ Dopamine rootless).
+Maintainer: Custom Studio <local@localhost>
+Author: Custom Studio
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader

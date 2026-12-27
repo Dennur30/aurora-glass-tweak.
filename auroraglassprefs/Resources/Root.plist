@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Aurora Liquid Glass UI</string>
+			<key>footerText</key>
+			<string>Efek kaca berwarna ringan (Dock, Control Center, Notifikasi) untuk iPhone 6s iOS 15+ rootless.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Aktifkan Aurora Glass</string>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Komponen UI</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>dockEnabled</string>
+			<key>label</key>
+			<string>Dock Kaca Berwarna</string>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>notifEnabled</string>
+			<key>label</key>
+			<string>Banner Notifikasi Kaca</string>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>ccEnabled</string>
+			<key>label</key>
+			<string>Control Center Kaca</string>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Preset Warna</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<string>aurora</string>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>preset</string>
+			<key>label</key>
+			<string>Gaya Gradasi</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>validTitles</key>
+			<array>
+				<string>Aurora Prism</string>
+				<string>Ocean Liquid</string>
+				<string>Solar Silk</string>
+				<string>Neon Mint</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<string>aurora</string>
+				<string>ocean</string>
+				<string>solar</string>
+				<string>mint</string>
+			</array>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Transparansi &amp; Rim</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.16</real>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>tintAlpha</string>
+			<key>min</key>
+			<real>0.04</real>
+			<key>max</key>
+			<real>0.40</real>
+			<key>showValue</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.65</real>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>borderAlpha</string>
+			<key>min</key>
+			<real>0.15</real>
+			<key>max</key>
+			<real>1.0</real>
+			<key>showValue</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>28.0</real>
+			<key>defaults</key>
+			<string>com.custom.auroraglass</string>
+			<key>key</key>
+			<string>dockRadius</string>
+			<key>min</key>
+			<real>12.0</real>
+			<key>max</key>
+			<real>36.0</real>
+			<key>showValue</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.custom.auroraglass/prefsChanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Ketuk Respring untuk menerapkan perubahan warna dan komponen secara langsung.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>respring</string>
+			<key>label</key>
+			<string>Respring SpringBoard</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>Aurora Glass</string>
+</dict>
+</plist>
