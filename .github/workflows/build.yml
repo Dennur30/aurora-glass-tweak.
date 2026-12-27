@@ -18,15 +18,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential curl dpkg fakeroot git libtinfo6 perl rsync unzip xz-utils
 
-      - name: Setup Theos, toolchain, and SDKs
+      - name: Setup Theos, toolchain, and iOS 15.6 SDK
         run: |
           THEOS_DIR="$HOME/theos"
           echo "THEOS=$THEOS_DIR" >> "$GITHUB_ENV"
-          git clone --depth=1 --recursive https://github.com/theos/theos.git "$THEOS_DIR"
-          mkdir -p "$THEOS_DIR/toolchain"
+          git clone --recursive https://github.com/theos/theos.git "$THEOS_DIR"
+          mkdir -p "$THEOS_DIR/toolchain" "$THEOS_DIR/sdks"
           curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJf - -C "$THEOS_DIR/toolchain/"
-          git clone --depth=1 https://github.com/theos/sdks.git "$THEOS_DIR/sdks"
+          curl -fsSL https://github.com/theos/sdks/releases/latest/download/iPhoneOS15.6.sdk.tar.xz | tar -xJf - -C "$THEOS_DIR/sdks/"
           test -x "$THEOS_DIR/toolchain/linux/iphone/bin/clang"
+          ls -la "$THEOS_DIR/sdks"
 
       - name: Build rootless package
         run: |
