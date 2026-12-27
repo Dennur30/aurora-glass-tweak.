@@ -1,3 +1,6 @@
+name: Build Aurora Glass (Rootless .deb)
+
+on:
   push:
     branches: [ "main", "master" ]
   workflow_dispatch:
@@ -18,6 +21,8 @@ jobs:
           theos-sdks: 'https://github.com/theos/sdks'
 
       - name: Build rootless package
+        env:
+          THEOS: ${{ github.workspace }}/theos
         run: |
           make clean
           THEOS_PACKAGE_SCHEME=rootless make package FINALPACKAGE=1
