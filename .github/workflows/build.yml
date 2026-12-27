@@ -7,22 +7,28 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Theos
-        uses: Randomblock1/theos-action@v1
-        with:
-          theos-dir: 'theos'
-          theos-src: 'https://github.com/theos/theos'
-          theos-sdks: 'https://github.com/theos/sdks'
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl dpkg fakeroot git libtinfo6 perl rsync unzip xz-utils
+
+      - name: Setup Theos, toolchain, and SDKs
+        run: |
+          THEOS_DIR="$HOME/theos"
+          echo "THEOS=$THEOS_DIR" >> "$GITHUB_ENV"
+          git clone --depth=1 --recursive https://github.com/theos/theos.git "$THEOS_DIR"
+          mkdir -p "$THEOS_DIR/toolchain"
+          curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJf - -C "$THEOS_DIR/toolchain/"
+          git clone --depth=1 https://github.com/theos/sdks.git "$THEOS_DIR/sdks"
+          test -x "$THEOS_DIR/toolchain/linux/iphone/bin/clang"
 
       - name: Build rootless package
-        env:
-          THEOS: ${{ github.workspace }}/theos
         run: |
           make clean
           THEOS_PACKAGE_SCHEME=rootless make package FINALPACKAGE=1
