@@ -101,8 +101,10 @@ static void AGApplyGlassToView(UIView *view, CGFloat cornerRadius, CGFloat rimWi
     [CATransaction setDisableActions:YES];
 
     view.layer.cornerRadius = cornerRadius;
-    if (continuous && @available(iOS 13.0, *)) {
-        view.layer.cornerCurve = kCACornerCurveContinuous;
+        if (continuous) {
+        if (@available(iOS 13.0, *)) {
+            view.layer.cornerCurve = kCACornerCurveContinuous;
+        }
     }
 
     // 1. Colored aurora translucent wash layer (behind content)
